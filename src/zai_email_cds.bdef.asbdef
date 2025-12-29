@@ -1,0 +1,61 @@
+managed implementation in class zbp_ai_email_cds unique;
+strict ( 2 );
+with draft;
+define behavior for ZAI_EMAIL_CDS alias Email
+persistent table ztb_ai_email
+draft table zdr_ai_email
+lock master
+total etag Noteid
+authorization master ( instance )
+//etag master <field_name>
+{
+  create ( authorization : global );
+  update;
+  delete;
+  field ( numbering : managed, readonly ) Noteid;
+
+
+  /* Required Draft Actions (strict + draft) */
+  draft action Edit;
+  draft action Activate optimized;
+  draft action Discard;
+  draft action Resume;
+  draft determine action Prepare;
+
+  action Email_Text result [1] $self;
+
+
+  action Set_Preview result [1] $self;
+
+  determination copy_email_to_subject on modify { field EmailType; }
+
+  side effects { field EmailType affects field AiEmailSubject; }
+
+
+
+
+  mapping for ztb_ai_email
+    {
+      AiEmailBody    = ai_email_body;
+      AiEmailSubject = ai_email_subject;
+      AiPreview      = ai_preview;
+      CreatedAt      = created_at;
+      CreatedBy      = created_by;
+      CustomerName   = customer_name;
+      DeliveryDate   = delivery_date;
+      Email          = email;
+      EmailTone      = email_tone;
+      EmailType      = email_type;
+      ErrorIssue     = error_issue;
+      ItemNo         = item_no;
+      MaterialNo     = material_no;
+      Noteid         = noteid;
+      PoNumber       = po_number;
+      Priority       = priority;
+      PromptNotes    = prompt_notes;
+      Signature      = signature;
+      Subject        = subject;
+    }
+
+
+}

@@ -1,0 +1,4 @@
+@EndUserText.label: 'SD'
+define service ZAI_EMAIL_SD {
+  expose ZAI_EMAIL_PROJ;
+}

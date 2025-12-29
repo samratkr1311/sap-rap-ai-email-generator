@@ -1,0 +1,18 @@
+projection;
+strict ( 2 ); //Uncomment this line in order to enable strict mode 2. The strict mode has two variants (strict(1), strict(2)) and is prerequisite to be future proof regarding syntax and to be able to release your BO.
+use draft;
+use side effects;
+define behavior for ZAI_EMAIL_PROJ alias Email
+{
+  use action Edit;
+  use action Activate;
+  use action Discard;
+  use action Prepare;
+  use action Resume;
+  use create;
+  use update;
+  use delete;
+
+  use action Email_Text;
+  use action Set_Preview;
+}

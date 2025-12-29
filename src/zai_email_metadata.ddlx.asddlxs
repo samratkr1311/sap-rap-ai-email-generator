@@ -1,0 +1,125 @@
+@Metadata.layer: #CORE
+
+annotate view ZAI_EMAIL_PROJ with
+{
+
+  /* ============================================================
+     FACETS (for Object Page)
+     ============================================================ */
+  @UI.facet: [
+    {
+      id: 'FG1',
+      purpose: #STANDARD,
+      type: #FIELDGROUP_REFERENCE,
+      label: 'Main Information',
+      targetQualifier: 'FG1',
+      position: 10
+    },
+    {
+      id: 'FG2',
+      purpose: #STANDARD,
+      type: #FIELDGROUP_REFERENCE,
+      label: 'Email Information',
+      targetQualifier: 'FG2',
+      position: 20
+    }
+  ]
+
+
+  /* ============================================================
+     LIST REPORT COLUMNS (Line Items)
+     ============================================================ */
+  @UI.fieldGroup: [{ qualifier: 'FG1', position: 10, label: 'Note Id'}] // differentiating the facet
+  @UI.lineItem: [{ position: 10, label: 'Note ID', importance: #HIGH }]  // to show on front page
+  @UI.identification: [{ position: 10, label: 'Note ID', importance: #HIGH }] // Back page
+  Noteid;
+
+
+  @UI.fieldGroup: [{ qualifier: 'FG1', position: 20, label: 'Email' }]
+  @UI.lineItem: [{ position: 20, label: 'Email', importance: #HIGH },
+                  { position: 110, type: #FOR_ACTION, dataAction: 'Email_Text', label: 'Email Text' }]
+  @UI.identification: [{ position: 20, label: 'Email', importance: #HIGH },
+                          { position: 110, type: #FOR_ACTION, dataAction: 'Email_Text', label: 'Email Text' }]
+  Email;
+
+  @UI.fieldGroup: [{ qualifier: 'FG1', position: 30, label: 'Email Type' }]
+  @UI.lineItem: [{ position: 30, label: 'Email Type', importance: #HIGH }]
+  @Consumption.valueHelpDefinition: [{ entity: { name: 'ZAI_EMAIL_EDOM', element: 'Value' } }]
+  @UI.identification: [{ position: 30, label: 'Email Type', importance: #HIGH }]
+  EmailType;
+
+  @UI.fieldGroup: [{ qualifier: 'FG1', position: 40, label: 'Subject' }]
+  @UI.lineItem: [{ position: 40, label: 'Subject', importance: #HIGH }]
+  @UI.identification: [{ position: 40, label: 'Subject', importance: #HIGH }]
+  Subject;
+
+  @UI.fieldGroup: [{ qualifier: 'FG1', position: 50, label: 'Item No' }]
+  @UI.lineItem: [{ position: 50, label: 'Item No', importance: #HIGH }]
+  @UI.identification: [{ position: 50, label: 'Item No', importance: #HIGH }]
+  ItemNo;
+
+  @UI.fieldGroup: [{ qualifier: 'FG1', position: 60, label: 'Material No' }]
+  @UI.lineItem: [{ position: 60, label: 'Material No', importance: #HIGH }]
+  @UI.identification: [{ position: 60, label: 'Material No', importance: #HIGH }]
+  MaterialNo;
+
+  @UI.fieldGroup: [{ qualifier: 'FG1', position: 70, label: 'PO Number' }]
+  @UI.lineItem: [{ position: 70, label: 'PO Number', importance: #HIGH }]
+  @UI.identification: [{ position: 70, label: 'PO Number', importance: #HIGH }]
+  PoNumber;
+
+  @UI.fieldGroup: [{ qualifier: 'FG1', position: 80, label: 'Delivery Date' }]
+  @UI.lineItem: [{ position: 80, label: 'Delivery Date', importance: #HIGH }]
+  @UI.identification: [{ position: 80, label: 'Delivery Date', importance: #HIGH }]
+  DeliveryDate;
+
+  @UI.fieldGroup: [{ qualifier: 'FG1', position: 90, label: 'Customer Name' }]
+  @UI.lineItem: [{ position: 90, label: 'Customer Name', importance: #HIGH }]
+  @UI.identification: [{ position: 90, label: 'Customer Name', importance: #HIGH }]
+  CustomerName;
+
+  @UI.fieldGroup: [{ qualifier: 'FG1', position: 100, label: 'Error Issue' }]
+  @UI.lineItem: [{ position: 100, label: 'Error Issue', importance: #HIGH }]
+  @UI.identification: [{ position: 100, label: 'Error Issue', importance: #HIGH }]
+  ErrorIssue;
+
+
+
+  /* ============================================================
+     FIELD GROUP 2 (FG2) — AI Additional Fields
+     ============================================================ */
+  @UI.fieldGroup: [{ qualifier: 'FG1', position: 110, importance: #HIGH , label: 'Email Tone'}]
+  EmailTone;
+
+  @UI.fieldGroup: [{ qualifier: 'FG1', position: 120, importance: #HIGH, label: 'Prompt' }]
+  PromptNotes;
+
+  @UI.fieldGroup: [{ qualifier: 'FG1', position: 130, importance: #HIGH , label: 'Priority'}]
+  Priority;
+
+  @UI.fieldGroup: [{ qualifier: 'FG1', position: 140, importance: #HIGH ,label: 'Email Subject' }]
+  AiEmailSubject;
+
+  @UI.fieldGroup: [{ qualifier: 'FG2', position: 150, importance: #HIGH , label: 'Email Body'}]
+  @UI.identification: [
+  { position: 150,
+    type: #FOR_ACTION,
+    dataAction: 'Set_Preview',
+    label: 'Preview Email'
+  }
+]
+  AiEmailBody;
+
+  @UI.fieldGroup: [{ qualifier: 'FG2', position: 160, importance: #HIGH , label: 'Preview'}]
+  AiPreview;
+
+  @UI.fieldGroup: [{ qualifier: 'FG2', position: 170, importance: #HIGH , label: 'Signature'}]
+  Signature;
+
+  @UI.fieldGroup: [{ qualifier: 'FG2', position: 180, importance: #HIGH , label: 'Created By'}]
+  CreatedBy;
+
+  @UI.fieldGroup: [{ qualifier: 'FG2', position: 190, importance: #HIGH , label: 'Created At'}]
+  CreatedAt;
+
+}
